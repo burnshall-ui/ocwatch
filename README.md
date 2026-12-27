@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/burnshall-ui/ocwatch/actions/workflows/ci.yml"><img src="https://github.com/burnshall-ui/ocwatch/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/Zig-0.16-F7A41D?logo=zig&logoColor=white" alt="Zig 0.16" />
+  <img src="https://img.shields.io/badge/Zig-0.17-F7A41D?logo=zig&logoColor=white" alt="Zig 0.17" />
   <img src="https://img.shields.io/badge/Linux-inotify-FCC624?logo=linux&logoColor=black" alt="Linux inotify" />
   <img src="https://img.shields.io/badge/libc-none-1f6feb" alt="No libc" />
   <img src="https://img.shields.io/badge/polling-none-1f6feb" alt="No polling" />
@@ -33,7 +33,7 @@ OpenClaw agents perform config writes as atomic renames (temp → final). Catch 
 ## Requirements
 
 - Linux (uses `inotify`, `getdents64`, `statx`)
-- [Zig](https://ziglang.org) 0.16+ to build
+- [Zig](https://ziglang.org) 0.17.1+ to build
 - No libc dependency
 
 ## Build

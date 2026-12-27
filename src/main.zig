@@ -43,7 +43,7 @@ const AddResult = enum { added, duplicate, full };
 const WdMap = struct {
     wds: [MAX_WATCH_DIRS]i32 = undefined,
     paths: [MAX_WATCH_DIRS][MAX_PATH]u8 = undefined,
-    path_lens: [MAX_WATCH_DIRS]usize = [_]usize{0} ** MAX_WATCH_DIRS,
+    path_lens: [MAX_WATCH_DIRS]usize = @splat(0),
     count: usize = 0,
 
     fn add(self: *WdMap, wd: i32, path: []const u8) AddResult {
@@ -651,7 +651,7 @@ fn eventStr(mask: u32) []const u8 {
 // anything other than UTC silently shifts every line against journalctl and
 // every other log you would correlate it with.
 fn timestamp() [24]u8 {
-    var buf: [24]u8 = [_]u8{' '} ** 24;
+    var buf: [24]u8 = @splat(' ');
     var ts: linux.timespec = undefined;
     _ = linux.clock_gettime(linux.CLOCK.REALTIME, &ts);
 
